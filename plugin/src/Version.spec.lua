@@ -45,6 +45,13 @@ return function()
 		expect(Version.compare({ 1, 0, 0, "-alpha" }, { 1, 0, 0, "-beta" })).to.equal(0)
 	end)
 
+	it("should only treat a higher-numbered WWS release as newer", function()
+		local installed = Version.parse("7.8.0-WWS")
+		expect(Version.compare(Version.parse("v7.8.0-WWS"), installed)).to.equal(0)
+		expect(Version.compare(Version.parse("v7.7.5-WWS"), installed)).to.equal(-1)
+		expect(Version.compare(Version.parse("v7.8.1-WWS"), installed)).to.equal(1)
+	end)
+
 	it("should parse version from strings", function()
 		local a = Version.parse("v1.0.0")
 		expect(a).to.be.ok()
