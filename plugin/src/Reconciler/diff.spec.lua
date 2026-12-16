@@ -164,6 +164,29 @@ return function()
 		assert(isEmpty(patch.updated))
 	end)
 
+	it("should ignore unoccupied optional properties", function()
+		local knownInstances = InstanceMap.new()
+		local virtualInstances = {
+			ROOT = {
+				ClassName = "Model",
+				Name = "Model",
+				Properties = {
+					-- `{ OptionalCFrame = nil }` from the server arrives as an empty table.
+					WorldPivotData = {},
+				},
+				Children = {},
+			},
+		}
+
+		local rootInstance = Instance.new("Model")
+		knownInstances:insert("ROOT", rootInstance)
+
+		local ok, patch = diff(knownInstances, virtualInstances, "ROOT")
+
+		assert(ok, tostring(patch))
+		assert(PatchSet.isEmpty(patch), "expected empty patch")
+	end)
+
 	--[[
 		Because rbx_dom_lua resolves non-canonical properties to their canonical
 		variants, this test does not work as intended.

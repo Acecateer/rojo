@@ -67,6 +67,12 @@ local function diff(instanceMap, virtualInstances, rootId)
 
 		local changedProperties = {}
 		for propertyName, virtualValue in pairs(virtualInstance.Properties) do
+			-- An unoccupied optional (a Model's WorldPivotData saved as None) can't be
+			-- written back, so reporting it as changed would repeat on every sync.
+			if next(virtualValue) == nil then
+				continue
+			end
+
 			local getProperySuccess, existingValueOrErr = getProperty(instance, propertyName)
 
 			if getProperySuccess then
