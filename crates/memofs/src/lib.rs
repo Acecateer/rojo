@@ -8,7 +8,7 @@ memofs is currently an unstable minimum viable library. Its primary consumer is
 ## Current Features
 * API similar to `std::fs`
 * Configurable backends
-    * `StdBackend`, which uses `std::fs` and the `notify` crate
+    * `StdBackend`, which uses `std::fs` and polls for changes
     * `NoopBackend`, which always throws errors
     * `InMemoryFs`, a simple in-memory filesystem useful for testing
 
