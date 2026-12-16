@@ -8,7 +8,7 @@ memofs is currently an unstable minimum viable library. Its primary consumer is
 ## Current Features
 * API similar to `std::fs`
 * Configurable backends
-    * `StdBackend`, which uses `std::fs` and the `notify` crate
+    * `StdBackend`, which uses `std::fs` and polls for changes
     * `NoopBackend`, which always throws errors
     * `InMemoryFs`, a simple in-memory filesystem useful for testing
 
@@ -640,7 +640,7 @@ mod test {
         let contents = "Lorem ipsum dolor sit amet.".to_string();
         let dir = tempfile::tempdir().unwrap();
         let file_path = dir.path().join("file.txt");
-        fs_err::write(&file_path, contents.to_string()).unwrap();
+        fs_err::write(&file_path, &contents).unwrap();
 
         let vfs = Vfs::new(StdBackend::new().unwrap());
         let canonicalized = vfs.canonicalize(&file_path).unwrap();

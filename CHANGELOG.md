@@ -31,11 +31,33 @@ Making a new release? Simply add the new header with the version and date undern
 
 ## Unreleased
 
+## [7.8.0] (December 15th, 2026)
+
+* LocalizationTables no longer report as changed when nothing changes. ([#1333])
+* Sounds now preloaded correctly. The warning "*ContentId: rbxassetid://203785492 failed due to: Asset type does not match requested type*" is fixed. ([#1351])
+* `rojo upload` now uses modern endpoints for uploading assets in preparation for upcoming Roblox changes. ([#1355])
+ 	Unfortunately, this means the scopes required for API keys have changed.
+    Places previously needed `universe-places:write`. Publishing a place now needs `universe:publish` for the game
+    (on a user-owned key), and --skip-publish needs `universe-places:write`. Models need `asset:write`.
+* `rojo upload` now supports kebab-case parameters, like `--api-key` rather than just `--api_key` ([#1355])
+* `rojo upload` now supports uploading with cookies again ([#1355])
+* `rojo upload` no longer requires `--universe-id` to be specified ([#1355])
+* Fixed a frequent crash caused by a directory being removed before its contents ([#1381])
+
+[7.8.0]: https://github.com/rojo-rbx/rojo/releases/tag/v7.8.0
+[#1333]: https://github.com/rojo-rbx/rojo/pull/1333
+[#1351]: https://github.com/rojo-rbx/rojo/pull/1351
+[#1355]: https://github.com/rojo-rbx/rojo/pull/1355
+[#1381]: https://github.com/rojo-rbx/rojo/pull/1381
+
+## [7.7.1] (October 1st, 2026)
+
 * Fixed `$path` values that point outside the project folder failing to match `syncRule`s on Windows, which broke `rojo sourcemap` with a "could not be turned into a Roblox Instance" error. ([#1290])
 * Fixed `rojo serve` silently stopping syncing file changes on Windows when the served project path was a verbatim (`\\?\`) path, because tree paths and file-watcher event paths were canonicalized to different forms. ([#1290])
 * Fixed `rojo sourcemap --absolute` emitting verbatim (`\\?\`) paths on Windows, which broke require types in luau-lsp. ([#1290])
 * The plugin now disables the `Check for Updates` setting if you block access to `api.github.com`. ([#1297])
 
+[7.7.1]: https://github.com/rojo-rbx/rojo/releases/tag/v7.7.1
 [#1290]: https://github.com/rojo-rbx/rojo/pull/1290
 [#1297]: https://github.com/rojo-rbx/rojo/pull/1297
 
@@ -58,6 +80,7 @@ Making a new release? Simply add the new header with the version and date undern
 * `rojo serve` now validates the `Host`/`Origin` headers to protect the local/private server against DNS rebinding, gates `/api/open` to local clients, and warns when bound to a network-reachable address. The accepted hosts can be extended with the `--allowed-hosts` option or a project's `serveAllowedHosts` field, for example to reach a network-exposed server by hostname. ([#1270])
 * Fixed syncback not removing stale `$properties` entries when Studio resets a property to its engine default. ([#1244])
 
+[7.7.0]: https://github.com/rojo-rbx/rojo/releases/tag/v7.7.0
 [#1176]: https://github.com/rojo-rbx/rojo/pull/1176
 [#1179]: https://github.com/rojo-rbx/rojo/pull/1179
 [#1192]: https://github.com/rojo-rbx/rojo/pull/1192
